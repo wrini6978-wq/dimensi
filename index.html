@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DIMENSI - Media Menulis Puisi</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#e0e0e0;display:flex;justify-content:center;min-height:100vh}
+.app{width:100%;max-width:430px;background:#fffdf9;min-height:100vh;position:relative;display:flex;flex-direction:column}
+.hdr{background:#ff9800;color:#fff;padding:15px 20px;font-size:18px;font-weight:bold;position:sticky;top:0;z-index:10}
+.scr{display:none;flex:1;flex-direction:column;padding-bottom:70px}
+.scr.act{display:flex}
+#s1{background:#ff9800;justify-content:center;align-items:center;text-align:center;color:#fff;padding:20px}
+.btn-go{background:#1a237e;color:#fff;border:none;padding:14px 45px;font-size:18px;font-weight:bold;border-radius:30px;margin-top:30px;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px}
+.card{border:none;border-radius:14px;padding:22px 12px;color:#fff;font-size:15px;font-weight:bold;display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer}
+.banner{display:flex;align-items:center;padding:18px;gap:12px}
+.board{background:#2e7d32;border:4px solid #795548;border-radius:10px;color:#fff;padding:12px;flex:1;font-size:13px;font-weight:bold;text-align:center}
+.pad{padding:0 18px;display:flex;flex-direction:column;gap:10px}
+.lbtn{padding:14px;border:none;border-radius:10px;color:#fff;font-weight:bold;cursor:pointer}
+.box{background:#fff;border:1px solid #ddd;border-radius:10px;padding:15px;font-size:14px;line-height:1.6;display:none}
+.box.show{display:block}
+.pcard{background:#fff;border:2px solid #333;border-radius:12px;padding:14px 8px;text-align:center;cursor:pointer;font-size:13px;font-weight:bold}
+input,textarea{width:100%;padding:11px;border:1.5px solid #ccc;border-radius:8px;margin-top:5px;font-size:14px}
+textarea{min-height:140px}
+.nav{position:fixed;bottom:0;width:100%;max-width:430px;background:#fff;border-top:1px solid #eee;padding:10px;text-align:center}
+.nav button{background:none;border:none;color:#f57c00;font-weight:bold;font-size:14px;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);justify-content:center;align-items:center;padding:20px;z-index:99}
+.modal.show{display:flex}
+.mcon{background:#fff;padding:20px;border-radius:14px;max-width:360px;width:100%;max-height:85vh;overflow-y:auto;text-align:center}
+.mimg{width:100%;height:150px;object-fit:cover;border-radius:10px;margin:10px 0;background:#ffe0b2}
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="s1" class="scr act">
+    <div style="font-size:75px">🪶</div>
+    <h1 style="letter-spacing:2px;margin-top:10px">DIMENSI</h1>
+    <p style="font-size:14px;margin-top:5px">Media Menulis Puisi Sekolah Dasar</p>
+    <button class="btn-go" onclick="go('s2')">Mulai</button>
+  </div>
+
+  <div id="s2" class="scr">
+    <div class="hdr">☰ Menu Utama</div>
+    <div style="text-align:center;padding:20px">
+      <div style="font-size:60px">🦉</div>
+      <p style="font-size:13px;color:#666">Halo sobat!</p>
+      <h3 style="margin-top:4px">AYO BELAJAR MENULIS PUISI<br>BERSAMA DIMENSI</h3>
+    </div>
+    <div class="grid">
+      <button class="card" style="background:#1a237e" onclick="go('s3')"><span style="font-size:32px">📖</span>Materi</button>
+      <button class="card" style="background:#ff9800" onclick="go('s4');kuis(0)"><span style="font-size:32px">📝</span>Latihan</button>
+      <button class="card" style="background:#d32f2f" onclick="go('s5')"><span style="font-size:32px">📚</span>Kumpulan Puisi</button>
+      <button class="card" style="background:#1976d2" onclick="go('s6')"><span style="font-size:32px">✍️</span>Menulis Puisi</button>
+    </div>
+  </div>
+
+  <div id="s3" class="scr">
+    <div class="hdr">☰ Materi</div>
+    <div class="banner"><span style="font-size:50px">🦉</span><div class="board">Ayo pelajari materi puisi terlebih dahulu!</div></div>
+    <div class="pad">
+      <button class="lbtn" style="background:#d32f2f" onclick="mat('eb')">📘 Buku Digital (E-Book)</button>
+      <button class="lbtn" style="background:#1976d2" onclick="mat('vid')">🎬 Video Pembelajaran</button>
+      <div id="eb" class="box show">
+        <b>1. Pengertian Puisi:</b><br>Karya sastra yang mengungkapkan pikiran dan perasaan secara imajinatif dengan bahasa yang indah dan bermakna.<br><br>
+        <b>2. Unsur-Unsur Puisi:</b><br>• <b>Tema:</b> Gagasan pokok dalam puisi.<br>• <b>Diksi:</b> Pemilihan kata yang indah.<br>• <b>Rima:</b> Persamaan bunyi di akhir baris.<br>• <b>Amanat:</b> Pesan moral yang ingin disampaikan.<br><br>
+        <b>3. Langkah Menulis Puisi:</b><br>1. Tentukan tema yang disukai<br>2. Pilih kata-kata indah (diksi)<br>3. Susun menjadi beberapa bait<br>4. Beri judul yang menarik
+      </div>
+      <div id="vid" class="box">
+  <b>Video Pembelajaran:</b><br>Simak penjelasan unsur-unsur puisi (tema, diksi, rima, dan amanat).<br>
+  <video width="100%" controls style="border-radius:8px;margin-top:10px;background:#000">
+    <source src="video-puisi.mp4" type="video/mp4">
+    Browser Anda tidak mendukung pemutar video.
+  </video>
+</div>
+    </div>
+    <div class="nav"><button onclick="go('s2')">⬅️ Kembali</button></div>
+  </div>
+  <div id="s4" class="scr">
+    <div class="hdr">☰ Latihan (10 Soal)</div>
+    <div class="banner"><span style="font-size:50px">🦉</span><div class="board">Jawablah 10 soal latihan berikut dengan teliti!</div></div>
+    <div class="pad">
+      <div id="kbox" class="box show">
+        <p id="kno" style="font-size:12px;color:#f57c00;font-weight:bold;margin-bottom:4px"></p>
+        <p id="ktanya" style="font-weight:bold;margin-bottom:10px"></p>
+        <div id="kopsi" style="display:flex;flex-direction:column;gap:6px"></div>
+        <p id="khasil" style="margin-top:10px;font-weight:bold"></p>
+        <div style="display:flex;gap:8px;margin-top:14px">
+          <button class="lbtn" style="flex:1;background:#757575;padding:10px" onclick="geser(-1)">⬅️ Sebelumnya</button>
+          <button class="lbtn" style="flex:1;background:#ff9800;padding:10px" onclick="geser(1)">Selanjutnya ➡️</button>
+        </div>
+      </div>
+    </div>
+    <div class="nav"><button onclick="go('s2')">⬅️ Kembali</button></div>
+  </div>
+
+  <div id="s5" class="scr">
+    <div class="hdr">☰ Kumpulan Puisi</div>
+    <div class="grid">
+      <div class="pcard" onclick="baca(0)"><div style="font-size:38px">👨‍👩‍👧‍👦</div>Kasih Sayang Orang Tua</div>
+      <div class="pcard" onclick="baca(1)"><div style="font-size:38px">🏞️</div>Kekayaan Alam</div>
+      <div class="pcard" onclick="baca(2)"><div style="font-size:38px">🎖️</div>Pahlawan</div>
+      <div class="pcard" onclick="baca(3)"><div style="font-size:38px">🇮🇩</div>Kemerdekaan</div>
+      <div class="pcard" onclick="baca(4)"><div style="font-size:38px">🤝</div>Persahabatan</div>
+      <div class="pcard" onclick="baca(5)"><div style="font-size:38px">👩‍🏫</div>Tentang Guru</div>
+    </div>
+    <div class="nav"><button onclick="go('s2')">⬅️ Kembali</button></div>
+  </div>
+
+  <div id="s6" class="scr">
+    <div class="hdr">☰ Menulis Puisi</div>
+    <div class="pad" style="padding-top:18px">
+      <h3 style="text-align:center">Buatlah Karya Puisimu!</h3>
+      <label style="font-size:13px;font-weight:bold">Judul<input id="p-jdl" placeholder="Judul puisi..."></label>
+      <label style="font-size:13px;font-weight:bold">Penulis<input id="p-pnl" placeholder="Namamu..."></label>
+      <label style="font-size:13px;font-weight:bold">Isi Puisi<textarea id="p-isi" placeholder="Tulis puisimu di sini..."></textarea></label>
+      <div style="display:flex;gap:10px;margin-top:8px">
+        <button class="lbtn" style="flex:1;background:#263238" onclick="simpan()">💾 Simpan</button>
+        <button class="lbtn" style="flex:1;background:#f57c00" onclick="lihat()">📂 Lihat</button>
+      </div>
+      <div id="list-karya"></div>
+    </div>
+    <div class="nav"><button onclick="go('s2')">⬅️ Kembali</button></div>
+  </div>
+</div>
+<div id="mod" class="modal" onclick="this.classList.remove('show')">
+  <div class="mcon" onclick="event.stopPropagation()">
+    <h3 id="m-jdl" style="color:#f57c00"></h3>
+    <img id="m-img" class="mimg" src="" alt="Ilustrasi Puisi">
+    <p id="m-isi" style="white-space:pre-line;font-style:italic;margin:12px 0;line-height:1.6;font-size:14px"></p>
+    <button class="lbtn" style="width:100%;background:#263238" onclick="document.getElementById('mod').classList.remove('show')">Tutup</button>
+  </div>
+</div>
+
+<script>
+const go=id=>{document.querySelectorAll('.scr').forEach(e=>e.classList.remove('act'));document.getElementById(id).classList.add('act')};
+const mat=id=>{['eb','vid'].forEach(x=>document.getElementById(x).classList.remove('show'));document.getElementById(id).classList.add('show')};
+
+let idxSoal=0;
+const soal=[
+  {t:"Pilihan kata yang indah dalam puisi disebut...",o:["A. Diksi","B. Paragraf","C. Alur"],b:0},
+  {t:"Mentari pagi bersinar cerah / Menyapa alam dengan...",o:["A. Gelap","B. Ramah","C. Dingin"],b:1},
+  {t:"Puisi ucapan terima kasih kepada pengajar cocok diberi judul...",o:["A. Sahabatku","B. Pantai Indah","C. Guruku Pelita Ilmu"],b:2},
+  {t:"Gagasan pokok atau ide utama yang mendasari sebuah puisi disebut...",o:["A. Rima","B. Tema","C. Bait"],b:1},
+  {t:"Persamaan bunyi pada akhir baris puisi disebut...",o:["A. Rima","B. Judul","C. Amanat"],b:0},
+  {t:"Pesan moral yang ingin disampaikan penulis kepada pembaca disebut...",o:["A. Diksi","B. Bait","C. Amanat"],b:2},
+  {t:"Kumpulan beberapa baris dalam sebuah puisi disebut...",o:["A. Kalimat","B. Bait","C. Bab"],b:1},
+  {t:"Burung berkicau di atas dahan / Menyambut pagi penuh...",o:["A. Harapan","B. Kesedihan","C. Kegelapan"],b:0},
+  {t:"Langkah pertama yang dilakukan sebelum menulis puisi adalah...",o:["A. Membaca puisi","B. Menentukan tema","C. Menghias kertas"],b:1},
+  {t:"Membaca puisi dengan ekspresi dan intonasi yang tepat disebut...",o:["A. Deklamasi","B. Diskusi","C. Ringkasan"],b:0}
+];
+function kuis(i){
+  idxSoal=i;
+  document.getElementById('kno').innerText=`Soal ${i+1} dari ${soal.length}`;
+  document.getElementById('ktanya').innerText=soal[i].t;
+  document.getElementById('khasil').innerText='';
+  const c=document.getElementById('kopsi');c.innerHTML='';
+  soal[i].o.forEach((txt,idx)=>{
+    const b=document.createElement('button');b.innerText=txt;
+    b.style.cssText='padding:10px;border:1px solid #ccc;border-radius:6px;text-align:left;background:#f9f9f9;cursor:pointer';
+    b.onclick=()=>{
+      const h=document.getElementById('khasil');
+      h.innerText=idx===soal[i].b?'🎉 Hebat! Jawabanmu benar!':'❌ Kurang tepat, coba lagi!';
+      h.style.color=idx===soal[i].b?'green':'red';
+    };
+    c.appendChild(b);
+  });
+}
+const geser=d=>{let n=idxSoal+d;if(n>=0&&n<soal.length)kuis(n)};
+
+const puisi=[
+  {j:"Kasih Ibu dan Ayah",g:"ortu.jpg",i:"Sejak kecil aku dijaga\nDengan penuh cinta dan doa\nLelahmu tak pernah kau rasa\nDemi melihatku bahagia\n\nIbu membimbing dengan sabar\nAyah bekerja tak kenal lelah\nKasih sayangmu begitu besar\nMenjadi cahaya di setiap langkah\n\nTerima kasih ayah dan ibu\nAtas semua pengorbananmu\nDoaku selalu menyertaimu\nSemoga sehat dan bahagia selalu"},
+  {j:"Indahnya Alam Negeriku",g:"alam.jpg",i:"Gunung menjulang menyentuh awan\nHamparan sawah hijau menawan\nSungai jernih mengalir perlahan\nSungguh indah ciptaan Tuhan\n\nAngin berhembus sejuk terasa\nBurung berkicau riang gembira\nMentari pagi menyapa desa\nMembawa damai di dalam jiwa\n\nMari kita jaga bersama\nKelestarian alam tercinta\nJangan dirusak jangan dicela\nAgar indah sepanjang masa"},
+  {j:"Jasa Pahlawanku",g:"pahlawan.jpg",i:"Berjuang tanpa kenal lelah\nMembela bangsa di medan laga\nSemangatmu menyala bagai bara\nDemi tanah air tercinta\n\nHujan peluru tak kau hiraukan\nRela berkorban jiwa dan raga\nDemi mengusir para penjajah\nHingga bendera berkibar megah\n\nKini kami hidup merdeka\nBelajar tenang di bangku sekolah\nJasa pahlawan takkan terlupa\nAkan dikenang sepanjang sejarah"},
+  {j:"Merdeka Indonesiaku",g:"merdeka.jpg",i:"Merah putih berkibar di angkasa\nTanda bebasnya tanah tercinta\nTujuh belas Agustus hari bahagia\nLahirnya bangsa yang merdeka\n\nSorak gembira di seluruh negeri\nLomba dan tawa menghiasi hari\nSemangat persatuan terus berdiri\nMenjaga negeri yang kita cintai\n\nMari belajar setiap masa\nMeraih cita setinggi bintang\nMembangun negeri jaya sentosa\nUntuk Indonesia yang gemilang"},
+  {j:"Sahabat Sejati",g:"sahabat.jpg",i:"Bersamamu belajar dan bermain\nSaling menolong di kala sulit\nTawa riang selalu terjalin\nPersahabatan setinggi langit\n\nSaat sedih engkau menghibur\nSaat senang kita tertawa\nNasihat baik selalu bertabur\nMembuat hati terasa lega\n\nSemoga kita tetap bersama\nMenjadi teman hingga dewasa\nSaling menjaga saling percaya\nSahabat sejati selamanya"},
+  {j:"Guruku Pelita Ilmu",g:"guru.jpg",i:"Membimbingku penuh sabar\nMengajarkan baca dan tulis\nIlmu darimu bagai sinar\nMenerangi langkah tanpa habis\n\nTak pernah lelah engkau mengajar\nMeski kadang kami berbuat salah\nEngkau tuntun kami agar pintar\nMenjadi anak yang berakhlak mulia\n\nTerima kasih wahai guruku\nEngkau pahlawan tanpa tanda jasa\nNamamu terukir di hatiku\nKini dan sepanjang masa"}
+];
+function baca(i){
+  document.getElementById('m-jdl').innerText=puisi[i].j;
+  document.getElementById('m-img').src=puisi[i].g;
+  document.getElementById('m-isi').innerText=puisi[i].i;
+  document.getElementById('mod').classList.add('show');
+}
+
+function simpan(){
+  const j=document.getElementById('p-jdl').value.trim(),p=document.getElementById('p-pnl').value.trim(),i=document.getElementById('p-isi').value.trim();
+  if(!j||!p||!i)return alert('Lengkapi semua kolom terlebih dahulu!');
+  const d=JSON.parse(localStorage.getItem('dimensi_p')||'[]');
+  d.unshift({j,p,i});localStorage.setItem('dimensi_p',JSON.stringify(d));
+  alert('✅ Puisi tersimpan!');['p-jdl','p-pnl','p-isi'].forEach(x=>document.getElementById(x).value='');lihat();
+}
+function lihat(){
+  const d=JSON.parse(localStorage.getItem('dimensi_p')||'[]'),c=document.getElementById('list-karya');
+  c.innerHTML=d.length?'':'<p style="text-align:center;color:#777;font-size:13px;margin-top:10px">Belum ada karya tersimpan.</p>';
+  d.forEach(x=>c.innerHTML+=`<div style="background:#fff8e1;border-left:4px solid #ff9800;padding:10px;margin-top:8px;border-radius:6px"><b>${x.j}</b> <small>(${x.p})</small><p style="white-space:pre-line;font-style:italic;font-size:13px;margin-top:4px">${x.i}</p></div>`);
+}
+</script>
+</body>
+</html>
